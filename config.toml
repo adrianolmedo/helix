@@ -4,13 +4,18 @@ theme = "dracula"
 line-number = "relative" # Números de línea relativos (estilo Vim)
 mouse = true             # Soporte para ratón
 cursorline = true        # Resalta la línea actual
+
 # El equivalente a smarttab de Vim (hace que Tab al inicio de línea indente)
 smart-tab = { enable = true, supersede-menu = true }
+
 # Display open buffers as tabs at the top of the screen
 # Options: "never", "always", "multiple"
 bufferline = "always"
 
 [keys.normal]
+# Borra el carácter/selección actual en modo normal
+del = "delete_selection"
+
 # Mapeos para cambiar de buffers (en Helix se llaman "buffers" o "tabs" indistintamente)
 "tab" = ":buffer-next"
 "S-tab" = ":buffer-previous"
@@ -19,12 +24,14 @@ bufferline = "always"
 "S-up" = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
 "S-down" = ["extend_to_line_bounds", "delete_selection", "move_line_down", "paste_after"]
 
-[keys.insert]
 # Mover líneas arriba y abajo con Shift+Flechas (Insert Mode)
+[keys.insert]
 "S-up" = ["normal_mode", "extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before", "insert_mode"]
 "S-down" = ["normal_mode", "extend_to_line_bounds", "delete_selection", "move_line_down", "paste_after", "insert_mode"]
 
 [keys.select]
+del = "delete_selection" # Borra la selección actual estando en modo visual (v)
+
 # Nota: En Helix, el "Visual Mode" se llama "Select Mode"
 # Copiar al portapapeles del sistema con Ctrl+c
 "C-c" = ":clipboard-yank"
